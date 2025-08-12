@@ -1,7 +1,12 @@
-AWSTemplateFormatVersion: 2019-09-09
-Resorces:
+# Corrected syntax and formatting errors to create working template
+# Revision #1
+# 12 August 2025
+
+AWSTemplateFormatVersion: "2010-09-09"
+
+Resources:
   S3Bucket:
-    Type: 'AWS:S3:Bucket'
+    Type: AWS::S3::Bucket
     Properties:
       PublicAccessBlockConfiguration:
         BlockPublicAcls: false
@@ -13,9 +18,10 @@ Resorces:
         ErrorDocument: error.html
     DeletionPolicy: Retain
     UpdateReplacePolicy: Retain
-BucketPolicy:
-    #Type: 'AWS::S3::BucketPolicy'
+  BucketPolicy:
+    Type: AWS::S3::BucketPolicy
     Properties:
+      Bucket: !Ref S3Bucket
       PolicyDocument:
         Id: MyPolicy
         Version: 2012-10-17
@@ -29,10 +35,9 @@ BucketPolicy:
               - - 'arn:aws:s3:::'
                 - !Ref S3Bucket
                 - /*
-      Bucket: !Ref S3Bucket
 Outputs:
   WebsiteURL:
-    Value: !GetAtt 
+    Value: !GetAtt
       - S3Bucket
       - WebsiteURL
     Description: URL for website hosted on S3
